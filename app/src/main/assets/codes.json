@@ -1810,5 +1810,96 @@
     "description": "You lean out of a cardboard box framed with tinsel, fairy lights and garland — a handmade Christmas card photo.",
     "prompt": "Edit this photo: the person leans out of a large cardboard box turned on its side, the box framed with tinsel, fairy lights and garland, warm Christmas living-room light, cozy festive portrait, photorealistic, vertical 9:16, like a handmade Christmas card photo. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
     "addedIn": "2.4.0"
+  },
+  {
+    "code": "/nightflashsuv",
+    "category": "Viral",
+    "description": "Harsh direct-flash night portrait leaning on a black SUV, bright face, near-black background.",
+    "prompt": "Edit this photo: turn it into a night flash portrait of the person leaning against a black SUV at night, shot with a harsh direct on-camera flash — bright, sharply lit face, deep near-black background, the SUV's dark bodywork and headlights just visible behind them, three-quarter pose, confident and relaxed, photorealistic, vertical 3:4. No badges or logos on the vehicle. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/tealcinematic",
+    "category": "Dramatic & Cinematic",
+    "description": "Teal-and-orange cinematic grade: same photo, moody teal shadows, warm skin tones, black gradient at the bottom.",
+    "prompt": "Edit this photo: keep the person, their pose, the framing and the background exactly the same. Only change the color grade: a moody teal cinematic look — cool teal shadows, warm skin tones, deep contrast, a strong black gradient fading up over the bottom quarter of the frame, film-still quality. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/neonmirror",
+    "category": "Viral",
+    "description": "Full-length mirror selfie bathed in wavy neon light, phone at chest height, face clear.",
+    "prompt": "Edit this photo: turn it into a full-length mirror selfie — the person standing in front of a large mirror, phone held at chest height so their face stays fully visible, bathed in wavy neon light in pink and blue rippling across the mirror and the wall behind them, dark room, moody glow on their outfit, candid late-night energy, photorealistic, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/sevenpose",
+    "category": "Formats",
+    "description": "One sheet, seven poses of you: standing, sitting, walking, leaning, arms crossed, looking back, laughing.",
+    "prompt": "Edit this photo: create a character sheet of the same person in seven different poses side by side on one clean light-grey studio background — standing straight, sitting on a stool, mid-step walking, leaning against an invisible wall, arms crossed, looking back over the shoulder, laughing candidly. Every pose is the same person in the same outfit from the photo, full body, evenly lit, photorealistic, wide 16:9 layout. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/nightmotorcycle",
+    "category": "Viral",
+    "description": "Night shoot on a vintage motorcycle, festive outfit, warm string lights, city glow behind you.",
+    "prompt": "Edit this photo: place the person on a classic vintage motorcycle at night, dressed in a festive outfit, warm string lights and glowing shop signs behind them, soft golden light on their face, city bokeh in the background, cinematic night atmosphere, photorealistic, vertical 3:4. No badges or logos on the motorcycle. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/snowtriptych",
+    "category": "Viral",
+    "description": "Three stacked winter frames: snowflakes on lashes, umbrella in the snowfall, quiet portrait in a wool coat.",
+    "prompt": "Edit this photo: create a vertical 9:16 cinematic composite in winter snow, split into three stacked frames. Top: close-up of the person's eye and cheek, snowflakes on their lashes and rosy skin. Middle: three-quarter profile gazing upward, holding a clear umbrella as snow falls. Bottom: chest-up portrait facing the camera with a quiet, calm expression. Soft daylight, HDR tone, shallow depth of field, black wool coat and thick white scarf, hair tucked in, no hat, emotional calm winter-romance mood. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/saree",
+    "category": "Styles & Eras",
+    "description": "Warm cinematic portrait in a traditional saree, gold jewellery, soft window light.",
+    "prompt": "Edit this photo: turn it into a warm, cinematic portrait of the person wearing a traditional saree in deep orange with a gold border, gold jhumka earrings and a delicate gold necklace, soft window light falling across their face, warm tones, elegant and timeless, photorealistic, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/allages",
+    "category": "Formats",
+    "description": "You at every age in one frame: child, teen, adult, elder — same face, same smile.",
+    "prompt": "Edit this photo: create a single portrait grid showing the same person at different ages — as a small child, as a teenager, as a young adult, as a middle-aged adult, and as an elder — each version in its own panel, same face and same smile carried through every age, natural ageing, consistent features, warm neutral background, photorealistic, vertical 9:16. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/halfface",
+    "category": "Formats",
+    "description": "Half-face portrait: your face merged with a second face down the middle, one seamless portrait.",
+    "prompt": "Edit this photo: create a half-face portrait — the person's face on one half, seamlessly merged down the middle with a second face on the other half, one shared portrait with matching light, skin tone and framing so the join is invisible, striking editorial style, photorealistic, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/hanbok",
+    "category": "Styles & Eras",
+    "description": "Elegant portrait in a traditional Korean hanbok, palace light, silk and soft colour.",
+    "prompt": "Edit this photo: turn it into an elegant portrait of the person wearing a traditional Korean hanbok — a soft pastel jeogori jacket with a flowing silk chima skirt, hair neatly styled, standing in gentle palace light with blurred traditional Korean architecture behind them, calm and graceful, photorealistic, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/caricature",
+    "category": "Art Styles",
+    "description": "Big-head caricature of you: exaggerated smile and features, bold colours, playful cartoon style.",
+    "prompt": "Edit this photo: redraw the person as a playful big-head caricature — an oversized head with exaggerated but friendly features, a wide smile, bold outlines and bright colours, same hairstyle, outfit and pose as the photo, clean white background, fun editorial cartoon style. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/accidentalselfie",
+    "category": "Viral",
+    "description": "Blurry candid iPhone selfie that looks accidentally taken: messy framing, uneven night light, totally real.",
+    "prompt": "Edit this photo: turn it into a candid iPhone selfie that looks accidentally taken — slightly blurred, messy off-centre framing, uneven night lighting with a warm lamp glow, the person caught mid-moment looking slightly away from the lens, authentic and unposed, like a real photo from a camera roll, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
+  },
+  {
+    "code": "/newyearsparkler",
+    "category": "Viral",
+    "description": "New Year countdown portrait holding a sparkler at midnight, fireworks bursting behind you.",
+    "prompt": "Edit this photo: turn it into a New Year countdown portrait — the person holding a lit sparkler at midnight, fireworks bursting in the sky behind them, city lights glowing below, an excited smile, cinematic night light, celebratory and joyful, photorealistic, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.6.0"
   }
 ]
