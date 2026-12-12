@@ -1901,5 +1901,89 @@
     "description": "New Year countdown portrait holding a sparkler at midnight, fireworks bursting behind you.",
     "prompt": "Edit this photo: turn it into a New Year countdown portrait — the person holding a lit sparkler at midnight, fireworks bursting in the sky behind them, city lights glowing below, an excited smile, cinematic night light, celebratory and joyful, photorealistic, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
     "addedIn": "2.6.0"
+  },
+  {
+    "code": "/icequeenposter",
+    "category": "Viral",
+    "description": "Winter poster with you three times: giant face in the snowy sky, fur-coat portrait holding a glowing snowflake, tiny figure walking to a lit village.",
+    "prompt": "Edit this photo: turn it into a tall cinematic winter poster showing the same person three times — first a giant soft transparent close-up of their face filling the snowy night sky, second waist-up in a white fur-collared winter coat holding one glowing detailed snowflake above an open palm, third small and far away from behind walking through falling snow toward a village with warm lit windows and a tall Christmas tree, icy blue and silver palette, film-poster lighting, photorealistic, vertical 9:16, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/candycaneglam",
+    "category": "Viral",
+    "description": "Black-and-white glam close-up: only the red candy cane by your cheek, lips and a red bow stay in colour.",
+    "prompt": "Edit this photo: turn it into a black-and-white close-up beauty portrait with one pop of colour — the person holding a classic red-and-white candy cane next to their cheek, head tilted slightly, looking straight into the lens, only the red stripes of the candy cane, natural red lips and one red velvet bow on the collar in colour, everything else black and white, soft directional light on a dark background, festive and elegant, photorealistic, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/awkwardstudio",
+    "category": "Formats",
+    "description": "Awkward 90s mall-studio portrait: stiff pose on a fake fence, giant floating side-profile in the corner, mottled backdrop.",
+    "prompt": "Edit this photo: turn it into a deliberately awkward 1990s department-store studio portrait — the person sitting stiffly with hands folded on a fake wooden fence in a matching denim shirt, deadpan serious expression, and in the dark upper corner a large soft slightly transparent side profile of the same person gazing thoughtfully into the distance, dark mottled studio backdrop, direct on-camera flash, slightly faded colours, light film grain, photorealistic scan of an old studio print, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/bluesnowflake",
+    "category": "Viral",
+    "description": "Black-and-white winter close-up in an icy blue sweater, blowing snowflakes off your palm.",
+    "prompt": "Edit this photo: turn it into a black-and-white winter close-up with icy blue colour — the person in a chunky icy-blue knit sweater blowing a small pile of snowflakes off their open palm toward the camera, snowflakes floating in sharp focus in the foreground, only the sweater and a cool blue tint in colour, everything else black and white, soft winter light, photorealistic, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/christmaspfp",
+    "category": "Formats",
+    "description": "Square Christmas profile picture: soft anime you in a Santa hat and scarf, snowy golden lights behind.",
+    "prompt": "Edit this photo: turn it into a square Christmas profile picture — redraw the person as a soft modern anime illustration with clean line art and gentle cel shading, wearing a small red Santa hat and white knit scarf, head and shoulders centred with room around the head for a circular crop, snowy evening background with blurred golden Christmas lights, square 1:1, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/cozyfireplace",
+    "category": "Viral",
+    "description": "Cosy Christmas Eve by the fire: cream cable-knit sweater, mug of cocoa, tree and presents glowing behind.",
+    "prompt": "Edit this photo: place the person in a cosy living room on Christmas Eve, sitting on a soft rug beside a stone fireplace in a chunky cream cable-knit sweater, holding a mug of hot cocoa with marshmallows in both hands, a decorated Christmas tree, wrapped presents and candles glowing softly out of focus behind them, warm firelight, shallow depth of field, photorealistic holiday photoshoot, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/familypajamas",
+    "category": "Viral",
+    "description": "Matching plaid pajamas by the Christmas tree, warm family-card portrait with everyone in the photo.",
+    "prompt": "Edit this photo: turn it into a warm Christmas card portrait — everyone in the photo wearing matching red-and-green plaid pajamas, sitting together on the floor in front of a decorated Christmas tree with warm fairy lights and wrapped presents, holding mugs of cocoa, relaxed genuine smiles, cosy living-room light, photorealistic, vertical 4:5, no text, do not add or remove anyone. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/airdroppopup",
+    "category": "Viral",
+    "description": "Street-style shot with an iOS AirDrop pop-up over it — your cap breaks through the card.",
+    "prompt": "Edit this photo: turn it into a crisp street-style fashion photo of the person in an oversized outfit standing before a colourful city doorway, with a realistic iOS AirDrop pop-up card overlaid at the top reading 'AirDrop' and 'Someone would like to share a photo' with Decline and Accept buttons, the person's cap breaking through the pop-up card in a 3D pop-out effect, bright sunlight, editorial photography, vertical 3:4. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/sharesheetpopout",
+    "category": "Formats",
+    "description": "Your photo inside an iOS share sheet, popping out of the thumbnail over the app icons.",
+    "prompt": "Edit this photo: turn it into an iOS share-sheet composition on a light grey background — '1 Photo Selected' at the top, a horizontal carousel of three photo thumbnails with the person in the centre thumbnail in a street-style outfit, a bottom row of app icons labelled AirDrop, Messages, Mail and WhatsApp, and a 3D pop-out effect where the person's head and feet break out of the centre thumbnail frame and overlap the interface, crisp daylight, vertical 3:4. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/tinyonfinger",
+    "category": "Viral",
+    "description": "Miniature you sitting casually on a giant extended index finger, legs dangling, city street behind.",
+    "prompt": "Edit this photo: turn it into a forced-perspective street-style photo — a giant hand extends into the frame from the right wearing chunky silver rings and a vintage watch, and a miniature version of the person sits casually on the extended index finger with legs dangling and hands in pockets, a city townhouse street softly blurred behind, seamless believable scale illusion with realistic contact shadows, natural daylight, photorealistic, vertical 3:4. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/bagpov",
+    "category": "Angles & Perspective",
+    "description": "POV from inside a fleece-lined bag looking up as you reach in, iOS incoming-call UI overlaid.",
+    "prompt": "Edit this photo: turn it into a point-of-view shot from inside a grey fleece-lined bag looking up, the soft fuzzy lining framing every edge, the person reaching down into the bag toward the camera with foreshortened fingers in the foreground, a city street behind them, and a frosted iOS incoming-call interface overlaid with Message and Voicemail buttons and a 'slide to answer' pill at the bottom, natural daylight, candid street-style photography, vertical 3:4. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
+  },
+  {
+    "code": "/travelscrapbook",
+    "category": "Formats",
+    "description": "Mixed-media travel scrapbook: white-outlined cutout of you mid-stride among receipts, stamps, tickets and taped photos.",
+    "prompt": "Edit this photo: turn it into a mixed-media travel scrapbook collage on off-white dot-grid paper — a full-body white-outlined cutout of the person caught mid-stride in the centre, surrounded by a crumpled café receipt, a red ink passport stamp, a taped photo of a city street at night, a torn map corner, a paper price tag and a blue message bubble reading 'Where are we going next?', soft drop shadows on the cutouts, crisp editorial collage, vertical 3:4. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.7.0"
   }
 ]
