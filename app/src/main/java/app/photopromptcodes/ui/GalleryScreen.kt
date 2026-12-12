@@ -72,8 +72,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.photopromptcodes.brain.BrainCodeRecord
 import app.photopromptcodes.brain.BrainMemory
-import app.photopromptcodes.brain.BrainSettings
-import app.photopromptcodes.brain.MegahAiClient
+import app.photopromptcodes.brain.BrainClient
 import app.photopromptcodes.data.CodeRepository
 import app.photopromptcodes.data.PromptCode
 import coil.compose.AsyncImage
@@ -160,15 +159,13 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     fun updateQuery(q: String) { query = q }
     fun updateCategory(c: String?) { category = c }
 
-    // --- The brain (MegahAI) ---
+    // --- The brain ---
 
     var brainState by mutableStateOf<BrainState>(BrainState.Idle)
         private set
 
     /** Codes the brain created, newest first. */
     val brainCodes: List<PromptCode> get() = codes.filter { it.source == "brain" }
-
-    val hasBrainKey: Boolean get() = BrainSettings.hasKey(getApplication())
 
     /**
      * The weekly self-update: if the brain hasn't gone looking for fresh
@@ -178,7 +175,6 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     fun maybeAutoResearch() {
         if (brainState is BrainState.Thinking) return
         val app = getApplication<Application>()
-        if (!BrainSettings.hasKey(app)) return
         val memory = BrainMemory.load(app)
         val now = System.currentTimeMillis()
         val weekMs = 7L * 24 * 60 * 60 * 1000
@@ -195,22 +191,16 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun research() {
         val app = getApplication<Application>()
-        val key = BrainSettings.apiKey(app)
-        if (key.isBlank()) {
-            brainState = BrainState.Failed("Add your MegahAI key in Settings first")
-            return
-        }
         brainState = BrainState.Thinking
         viewModelScope.launch {
             val memory = BrainMemory.load(app)
             val now = System.currentTimeMillis()
-            when (val result = MegahAiClient.researchNewCodes(
-                apiKey = key,
+            when (val result = BrainClient.researchNewCodes(
                 existing = codes,
                 categories = categories,
                 alreadyTried = memory.triedIdeas
             )) {
-                is MegahAiClient.Result.Ok -> {
+                is BrainClient.Result.Ok -> {
                     val fresh = result.value.filter { rec ->
                         memory.codes.none { it.code == rec.code }
                     }
@@ -227,7 +217,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
                     refreshRecent()
                     brainState = BrainState.Done(fresh.size)
                 }
-                is MegahAiClient.Result.Failed -> {
+                is BrainClient.Result.Failed -> {
                     BrainMemory.save(app, memory.copy(lastAttemptAt = now))
                     brainState = BrainState.Failed(result.reason)
                 }
@@ -236,14 +226,8 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Turns the user's idea into a finished code via the brain. */
-    suspend fun writePrompt(idea: String): MegahAiClient.Result<BrainCodeRecord> {
-        val app = getApplication<Application>()
-        val key = BrainSettings.apiKey(app)
-        if (key.isBlank()) {
-            return MegahAiClient.Result.Failed("Add your MegahAI key in Settings first")
-        }
-        return MegahAiClient.writePrompt(key, idea, codes, categories)
-    }
+    suspend fun writePrompt(idea: String): BrainClient.Result<BrainCodeRecord> =
+        BrainClient.writePrompt(idea, codes, categories)
 
     /** Keeps a brain-written code in memory so it joins the gallery. */
     fun saveBrainCode(record: BrainCodeRecord) {
@@ -537,7 +521,6 @@ fun GalleryScreen(
                         item(span = { GridItemSpan(2) }, key = "brain-card") {
                             BrainCard(
                                 state = vm.brainState,
-                                hasKey = vm.hasBrainKey,
                                 brainCount = vm.brainCodes.size,
                                 onFindNew = { vm.researchNow() },
                                 onWriteMine = { showBrainDialog = true }
@@ -678,7 +661,6 @@ fun GalleryScreen(
                     item(key = "brain-card") {
                         BrainCard(
                             state = vm.brainState,
-                            hasKey = vm.hasBrainKey,
                             brainCount = vm.brainCodes.size,
                             onFindNew = { vm.researchNow() },
                             onWriteMine = { showBrainDialog = true }
@@ -790,7 +772,6 @@ fun BrainTile(code: PromptCode, compact: Boolean, modifier: Modifier = Modifier)
 @Composable
 private fun BrainCard(
     state: BrainState,
-    hasKey: Boolean,
     brainCount: Int,
     onFindNew: () -> Unit,
     onWriteMine: () -> Unit
@@ -816,12 +797,6 @@ private fun BrainCard(
             }
             Spacer(Modifier.height(2.dp))
             when {
-                !hasKey -> Text(
-                    "Powered by your MegahAI. Add your MegahAI key in Settings to wake it — " +
-                        "then it finds fresh prompts by itself, every week.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = PaperDim
-                )
                 state is BrainState.Thinking -> Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -850,11 +825,11 @@ private fun BrainCard(
                 )
                 else -> Text(
                     if (brainCount > 0)
-                        "Powered by your MegahAI. It has made $brainCount " +
+                        "It has made $brainCount " +
                             (if (brainCount == 1) "prompt" else "prompts") +
                             " so far, and looks for fresh ones every week by itself."
                     else
-                        "Powered by your MegahAI. It looks for fresh prompts every week by itself.",
+                        "It looks for fresh prompts every week by itself — or ask it now.",
                     style = MaterialTheme.typography.bodySmall,
                     color = PaperDim
                 )
@@ -863,7 +838,7 @@ private fun BrainCard(
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = onFindNew,
-                    enabled = hasKey && state !is BrainState.Thinking,
+                    enabled = state !is BrainState.Thinking,
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Amber,
                         contentColor = NearBlack,
@@ -876,10 +851,10 @@ private fun BrainCard(
                 }
                 OutlinedButton(
                     onClick = onWriteMine,
-                    enabled = hasKey && state !is BrainState.Thinking,
+                    enabled = state !is BrainState.Thinking,
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Write my prompt", color = if (hasKey) Amber else PaperDim)
+                    Text("Write my prompt", color = Amber)
                 }
             }
         }
@@ -889,7 +864,7 @@ private fun BrainCard(
 @Composable
 private fun BrainWriteDialog(
     onDismiss: () -> Unit,
-    onWrite: suspend (String) -> MegahAiClient.Result<BrainCodeRecord>,
+    onWrite: suspend (String) -> BrainClient.Result<BrainCodeRecord>,
     onSave: (BrainCodeRecord) -> Unit
 ) {
     var idea by remember { mutableStateOf("") }
@@ -976,8 +951,8 @@ private fun BrainWriteDialog(
                         error = null
                         scope.launch {
                             when (val r = onWrite(idea.trim())) {
-                                is MegahAiClient.Result.Ok -> result = r.value
-                                is MegahAiClient.Result.Failed -> error = r.reason
+                                is BrainClient.Result.Ok -> result = r.value
+                                is BrainClient.Result.Failed -> error = r.reason
                             }
                             thinking = false
                         }
