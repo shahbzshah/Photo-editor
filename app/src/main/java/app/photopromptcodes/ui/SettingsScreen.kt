@@ -25,6 +25,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,9 +44,13 @@ import androidx.compose.ui.Modifier
 import app.photopromptcodes.data.CodeRepository
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.photopromptcodes.PpcApplication
+import app.photopromptcodes.brain.BrainMemory
+import app.photopromptcodes.brain.BrainSettings
+import app.photopromptcodes.brain.MegahAiClient
 import app.photopromptcodes.data.HistoryRepository
 import app.photopromptcodes.update.UpdateChecker
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -259,6 +265,95 @@ fun SettingsScreen(
             }
 
             Spacer(Modifier.height(24.dp))
+
+            // --- The Brain (MegahAI) ---
+            Text(
+                "THE BRAIN",
+                style = MaterialTheme.typography.labelSmall,
+                color = PaperDim
+            )
+            Spacer(Modifier.height(8.dp))
+            Card(
+                shape = RoundedCornerShape(12.dp),
+                colors = CardDefaults.cardColors(containerColor = SurfaceDark),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(modifier = Modifier.padding(16.dp)) {
+                    var keyText by remember { mutableStateOf(BrainSettings.apiKey(ctx)) }
+                    var brainStatus by remember { mutableStateOf<String?>(null) }
+                    val brainCount = remember { BrainMemory.load(ctx).codes.size }
+                    Text(
+                        "MegahAI key",
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Paste your MegahAI key once. The app then finds fresh prompts " +
+                            "by itself every week and writes prompts from your ideas. " +
+                            "The key stays on this phone." +
+                            if (brainCount > 0)
+                                " The brain remembers $brainCount " +
+                                    (if (brainCount == 1) "code" else "codes") + " it made."
+                            else "",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = PaperDim
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    OutlinedTextField(
+                        value = keyText,
+                        onValueChange = { keyText = it },
+                        placeholder = { Text("Paste your MegahAI key", color = PaperDim) },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = Paper,
+                            unfocusedTextColor = Paper,
+                            focusedBorderColor = Amber
+                        )
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = {
+                                BrainSettings.setApiKey(ctx, keyText)
+                                brainStatus = if (keyText.isBlank())
+                                    "Key cleared — the brain is asleep."
+                                else
+                                    "Saved. The brain will look for fresh prompts when you open the app."
+                            },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Amber,
+                                contentColor = NearBlack
+                            ),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Save key", fontWeight = FontWeight.SemiBold)
+                        }
+                        OutlinedButton(
+                            onClick = {
+                                brainStatus = "Waking the brain…"
+                                scope.launch {
+                                    brainStatus = when (val r = MegahAiClient.testKey(keyText.trim())) {
+                                        is MegahAiClient.Result.Ok -> "The brain answered — key works."
+                                        is MegahAiClient.Result.Failed -> r.reason
+                                    }
+                                }
+                            },
+                            enabled = keyText.isNotBlank(),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("Test brain", color = Amber)
+                        }
+                    }
+                    brainStatus?.let {
+                        Spacer(Modifier.height(8.dp))
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = PaperDim)
+                    }
+                }
+            }
+
             Spacer(Modifier.height(24.dp))
 
             // --- Diagnostics ---

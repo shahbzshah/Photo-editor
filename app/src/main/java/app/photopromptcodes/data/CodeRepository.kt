@@ -1,20 +1,27 @@
 package app.photopromptcodes.data
 
 import android.content.Context
+import app.photopromptcodes.brain.BrainMemory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
-/** Loads the 172 prompt codes from app/src/main/assets/codes.json (converted from the web app's codes.ts). */
+/**
+ * Loads the bundled prompt codes from app/src/main/assets/codes.json,
+ * merged with the codes the in-app brain has created and kept in its
+ * memory — so the gallery, detail, batch and share screens all see
+ * brain codes exactly like bundled ones.
+ */
 object CodeRepository {
     private val json = Json { ignoreUnknownKeys = true }
     @Volatile private var cache: List<PromptCode>? = null
 
     suspend fun load(context: Context): List<PromptCode> = withContext(Dispatchers.IO) {
-        cache ?: run {
+        val bundled = cache ?: run {
             val text = context.assets.open("codes.json").bufferedReader().use { it.readText() }
             json.decodeFromString<List<PromptCode>>(text).also { cache = it }
         }
+        bundled + BrainMemory.codes(context)
     }
 
     /** Categories in first-appearance order. */

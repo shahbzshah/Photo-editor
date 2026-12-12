@@ -206,18 +206,29 @@ fun CodeDetailScreen(
                 }
                 Spacer(Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    AsyncImage(
-                        model = c.sampleAsset,
-                        contentDescription = "After sample: ${c.code}",
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(160.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                    )
+                    if (c.source == "brain") {
+                        BrainTile(
+                            code = c,
+                            compact = false,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(160.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    } else {
+                        AsyncImage(
+                            model = c.sampleAsset,
+                            contentDescription = "After sample: ${c.code}",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(160.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                        )
+                    }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        "After",
+                        if (c.source == "brain") "After — no sample yet, be the first" else "After",
                         style = MaterialTheme.typography.labelSmall,
                         color = Amber
                     )
