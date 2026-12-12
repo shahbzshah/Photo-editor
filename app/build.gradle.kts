@@ -24,8 +24,8 @@ android {
         applicationId = "app.photopromptcodes"
         minSdk = 26
         targetSdk = 34
-        versionCode = 58
-        versionName = "2.9.0"
+        versionCode = 59
+        versionName = "2.10.0"
     }
 
     signingConfigs {

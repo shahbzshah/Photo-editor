@@ -206,7 +206,7 @@ fun CodeDetailScreen(
                 }
                 Spacer(Modifier.width(8.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    if (c.source == "brain") {
+                    if (c.source == "brain" && c.sampleFile == null) {
                         BrainTile(
                             code = c,
                             compact = false,
@@ -217,7 +217,7 @@ fun CodeDetailScreen(
                         )
                     } else {
                         AsyncImage(
-                            model = c.sampleAsset,
+                            model = c.sampleModel,
                             contentDescription = "After sample: ${c.code}",
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
@@ -228,7 +228,7 @@ fun CodeDetailScreen(
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(
-                        if (c.source == "brain") "After — no sample yet, be the first" else "After",
+                        if (c.source == "brain" && c.sampleFile == null) "After — sample on its way" else "After",
                         style = MaterialTheme.typography.labelSmall,
                         color = Amber
                     )

@@ -2,6 +2,7 @@ package app.photopromptcodes.data
 
 import android.content.Context
 import app.photopromptcodes.brain.BrainMemory
+import app.photopromptcodes.brain.BrainSamples
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -21,7 +22,19 @@ object CodeRepository {
             val text = context.assets.open("codes.json").bufferedReader().use { it.readText() }
             json.decodeFromString<List<PromptCode>>(text).also { cache = it }
         }
-        bundled + BrainMemory.codes(context)
+        // A brain code that duplicates a bundled one never shows twice,
+        // and a brain code with a saved sample picture carries it along.
+        val bundledNames = bundled.map { it.code.lowercase() }.toSet()
+        val brain = BrainMemory.codes(context)
+            .filter { it.code.lowercase() !in bundledNames }
+            .map { code ->
+                if (BrainSamples.has(context, code.code)) {
+                    code.copy(sampleFile = BrainSamples.file(context, code.code).absolutePath)
+                } else {
+                    code
+                }
+            }
+        bundled + brain
     }
 
     /** Categories in first-appearance order. */

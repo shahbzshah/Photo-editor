@@ -73,6 +73,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.photopromptcodes.brain.BrainCodeRecord
 import app.photopromptcodes.brain.BrainMemory
 import app.photopromptcodes.brain.BrainClient
+import app.photopromptcodes.brain.BrainSamples
 import app.photopromptcodes.data.CodeRepository
 import app.photopromptcodes.data.PromptCode
 import coil.compose.AsyncImage
@@ -83,6 +84,7 @@ import app.photopromptcodes.ui.theme.Paper
 import app.photopromptcodes.ui.theme.PaperDim
 import app.photopromptcodes.ui.theme.SurfaceDark
 import app.photopromptcodes.ui.theme.SurfaceRaised
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /** What the brain is doing right now, for the Brain card. */
@@ -126,8 +128,12 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
 
+    // The first load. The brain waits for it — running on an empty list
+    // once let duplicates through and labelled everything Viral.
+    private val loadJob: Job
+
     init {
-        viewModelScope.launch {
+        loadJob = viewModelScope.launch {
             codes = CodeRepository.load(getApplication())
             refreshRecent()
             // Deterministic daily pick: day-of-year rotates through all codes
@@ -135,6 +141,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
                 val dayOfYear = java.util.Calendar.getInstance().get(java.util.Calendar.DAY_OF_YEAR)
                 promptOfTheDay = codes[dayOfYear % codes.size]
             }
+            fetchMissingSamples()
         }
     }
 
@@ -193,6 +200,11 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
         val app = getApplication<Application>()
         brainState = BrainState.Thinking
         viewModelScope.launch {
+            loadJob.join()
+            if (codes.isEmpty()) {
+                brainState = BrainState.Failed("Still loading — try again in a moment")
+                return@launch
+            }
             val memory = BrainMemory.load(app)
             val now = System.currentTimeMillis()
             when (val result = BrainClient.researchNewCodes(
@@ -216,6 +228,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
                     codes = CodeRepository.load(app)
                     refreshRecent()
                     brainState = BrainState.Done(fresh.size)
+                    fetchMissingSamples()
                 }
                 is BrainClient.Result.Failed -> {
                     BrainMemory.save(app, memory.copy(lastAttemptAt = now))
@@ -226,8 +239,42 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Turns the user's idea into a finished code via the brain. */
-    suspend fun writePrompt(idea: String): BrainClient.Result<BrainCodeRecord> =
-        BrainClient.writePrompt(idea, codes, categories)
+    suspend fun writePrompt(idea: String): BrainClient.Result<BrainCodeRecord> {
+        loadJob.join()
+        return BrainClient.writePrompt(idea, codes, categories)
+    }
+
+    private var fetchingSamples = false
+
+    /**
+     * Fills in sample pictures for brain codes that don't have one yet,
+     * one at a time in the background. A failure stops this round — the
+     * picture providers may be cooling down — and the next app open
+     * tries again. Tiles fill in as each picture lands.
+     */
+    private fun fetchMissingSamples() {
+        if (fetchingSamples) return
+        val missing = brainCodes.filter { it.sampleFile == null }
+        if (missing.isEmpty()) return
+        fetchingSamples = true
+        viewModelScope.launch {
+            try {
+                val app = getApplication<Application>()
+                for (code in missing) {
+                    when (val result = BrainClient.fetchSample(code.prompt)) {
+                        is BrainClient.Result.Ok -> {
+                            if (BrainSamples.save(app, code.code, result.value)) {
+                                codes = CodeRepository.load(app)
+                            }
+                        }
+                        is BrainClient.Result.Failed -> break
+                    }
+                }
+            } finally {
+                fetchingSamples = false
+            }
+        }
+    }
 
     /** Keeps a brain-written code in memory so it joins the gallery. */
     fun saveBrainCode(record: BrainCodeRecord) {
@@ -237,6 +284,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
             if (memory.codes.none { it.code == record.code }) {
                 BrainMemory.save(app, memory.copy(codes = memory.codes + record))
                 codes = CodeRepository.load(app)
+                fetchMissingSamples()
             }
         }
     }
@@ -623,7 +671,7 @@ fun GalleryScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     AsyncImage(
-                                        model = potd.sampleAsset,
+                                        model = potd.sampleModel,
                                         contentDescription = "Prompt of the day",
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier
@@ -1012,7 +1060,7 @@ private fun GridCodeCard(code: PromptCode, isNew: Boolean = false, onClick: () -
         // Uniform 4:5 thumb with the code overlaid on a bottom fade: no
         // text block below, so every row is exactly even — no dead space.
         Box {
-            if (code.source == "brain") {
+            if (code.source == "brain" && code.sampleFile == null) {
                 BrainTile(
                     code = code,
                     compact = false,
@@ -1022,7 +1070,7 @@ private fun GridCodeCard(code: PromptCode, isNew: Boolean = false, onClick: () -
                 )
             } else {
                 AsyncImage(
-                    model = code.sampleAsset,
+                    model = code.sampleModel,
                     contentDescription = "Sample: ${code.code}",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
@@ -1100,7 +1148,7 @@ private fun CodeCard(code: PromptCode, isNew: Boolean = false, onClick: () -> Un
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Sample thumbnail — brain codes have no photo yet, so a tile.
-            if (code.source == "brain") {
+            if (code.source == "brain" && code.sampleFile == null) {
                 BrainTile(
                     code = code,
                     compact = true,
@@ -1110,7 +1158,7 @@ private fun CodeCard(code: PromptCode, isNew: Boolean = false, onClick: () -> Un
                 )
             } else {
                 AsyncImage(
-                    model = code.sampleAsset,
+                    model = code.sampleModel,
                     contentDescription = "Sample: ${code.code}",
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

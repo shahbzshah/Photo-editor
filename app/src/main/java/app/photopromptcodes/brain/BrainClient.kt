@@ -89,9 +89,43 @@ object BrainClient {
         }
     }
 
+    /**
+     * Asks the backend for a sample picture for a brain-made code. The
+     * backend edits the base portrait with the code's own prompt, the
+     * same way the bundled samples were made.
+     */
+    suspend fun fetchSample(prompt: String): Result<ByteArray> {
+        val body = JSONObject().put("prompt", prompt)
+        return when (val reply = postJson("/sample", body)) {
+            is Result.Failed -> reply
+            is Result.Ok -> {
+                val b64 = reply.value.optString("image", "")
+                if (b64.isBlank()) {
+                    Result.Failed("The brain answered with no picture")
+                } else {
+                    try {
+                        Result.Ok(android.util.Base64.decode(b64, android.util.Base64.DEFAULT))
+                    } catch (e: Exception) {
+                        Result.Failed("The brain's picture didn't arrive whole")
+                    }
+                }
+            }
+        }
+    }
+
     // --- internals ---
 
     private suspend fun post(path: String, body: JSONObject): Result<String> =
+        when (val reply = postJson(path, body)) {
+            is Result.Failed -> reply
+            is Result.Ok -> {
+                val content = reply.value.optString("content", "")
+                if (content.isNotBlank()) Result.Ok(content)
+                else Result.Failed("The brain answered with nothing")
+            }
+        }
+
+    private suspend fun postJson(path: String, body: JSONObject): Result<JSONObject> =
         withContext(Dispatchers.IO) {
             var lastReason = "The brain didn't answer"
             // One retry: the first attempt is often just waking things up.
@@ -117,9 +151,7 @@ object BrainClient {
                         conn.disconnect()
                     }
                     if (code in 200..299) {
-                        val content = JSONObject(text).optString("content", "")
-                        if (content.isNotBlank()) return@withContext Result.Ok(content)
-                        lastReason = "The brain answered with nothing"
+                        return@withContext Result.Ok(JSONObject(text))
                     } else {
                         val message = try {
                             JSONObject(text).optString("error", "")
