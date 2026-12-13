@@ -19,6 +19,14 @@ class PpcApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The brain works by itself, app closed: standing schedule for
+        // weekly research + missing pictures, and a soon pass if work
+        // is already waiting.
+        try {
+            app.photopromptcodes.brain.BrainScheduler.schedulePeriodic(this)
+            app.photopromptcodes.brain.BrainScheduler.kickIfNeeded(this)
+        } catch (_: Exception) {
+        }
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             try {

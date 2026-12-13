@@ -46,10 +46,18 @@ object BrainSamples {
         )
         val scaled = Bitmap.createScaledBitmap(cropped, 267, 400, true)
         return try {
-            FileOutputStream(file(context, code)).use { out ->
+            // Write beside the target, then rename over it: the gallery
+            // and the background job can fetch the same picture at the
+            // same time, and a half-written file must never be served.
+            val target = file(context, code)
+            val tmp = File(target.parentFile, target.name + ".tmp")
+            FileOutputStream(tmp).use { out ->
                 scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)
             }
-            true
+            if (tmp.renameTo(target)) true else {
+                tmp.delete()
+                false
+            }
         } catch (e: Exception) {
             false
         }

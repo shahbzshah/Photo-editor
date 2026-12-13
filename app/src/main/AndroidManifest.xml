@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The brain's background jobs are persisted so weekly research and
+         sample-picture fetching survive restarts, app closed. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Photo picker needs no permission, but saving to the shared gallery on
          API 26-28 goes through MediaStore with WRITE_EXTERNAL_STORAGE. -->
     <uses-permission
@@ -41,6 +44,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The brain working by itself: weekly prompt research and
+             sample pictures, fetched in the background. -->
+        <service
+            android:name=".brain.BrainJobService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

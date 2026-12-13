@@ -74,6 +74,7 @@ import app.photopromptcodes.brain.BrainCodeRecord
 import app.photopromptcodes.brain.BrainMemory
 import app.photopromptcodes.brain.BrainClient
 import app.photopromptcodes.brain.BrainSamples
+import app.photopromptcodes.brain.BrainScheduler
 import app.photopromptcodes.data.CodeRepository
 import app.photopromptcodes.data.PromptCode
 import coil.compose.AsyncImage
@@ -248,14 +249,18 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Fills in sample pictures for brain codes that don't have one yet,
-     * one at a time in the background. A failure stops this round — the
-     * picture providers may be cooling down — and the next app open
-     * tries again. Tiles fill in as each picture lands.
+     * one at a time while the app is open — and hands the same work to
+     * the background job, so closing the app doesn't stop it. Nobody
+     * sits waiting for tiles to fill; the pictures arrive by
+     * themselves and are simply there next time. A failure stops this
+     * round — the picture providers may be cooling down — and the
+     * background job retries later with backoff.
      */
     private fun fetchMissingSamples() {
         if (fetchingSamples) return
         val missing = brainCodes.filter { it.sampleFile == null }
         if (missing.isEmpty()) return
+        BrainScheduler.kickIfNeeded(getApplication())
         fetchingSamples = true
         viewModelScope.launch {
             try {
