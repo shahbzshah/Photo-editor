@@ -154,15 +154,18 @@ object BrainScheduler {
      * re-scheduling on every open would keep pushing it back.
      */
     fun schedulePeriodic(context: Context) {
-        val scheduler =
-            context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
-        if (scheduler.getPendingJob(PERIODIC_ID) != null) return
-        scheduler.schedule(
-            base(context, PERIODIC_ID)
-                .setPeriodic(SIX_HOURS_MS, ONE_HOUR_MS)
-                .setBackoffCriteria(30 * 60 * 1000L, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
-                .build()
-        )
+        // Scheduling must never take the app down with it.
+        try {
+            val scheduler =
+                context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
+            if (scheduler.getPendingJob(PERIODIC_ID) != null) return
+            scheduler.schedule(
+                base(context, PERIODIC_ID)
+                    .setPeriodic(SIX_HOURS_MS, ONE_HOUR_MS)
+                    .build()
+            )
+        } catch (_: Exception) {
+        }
     }
 
     /**
@@ -171,14 +174,18 @@ object BrainScheduler {
      * straight away. No-op when nothing is waiting.
      */
     fun kickIfNeeded(context: Context) {
-        if (!BrainWork.needed(context)) return
-        val scheduler =
-            context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
-        scheduler.schedule(
-            base(context, KICK_ID)
-                .setMinimumLatency(0)
-                .setBackoffCriteria(15 * 60 * 1000L, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
-                .build()
-        )
+        // Scheduling must never take the app down with it.
+        try {
+            if (!BrainWork.needed(context)) return
+            val scheduler =
+                context.getSystemService(Context.JOB_SCHEDULER_SERVICE) as JobScheduler
+            scheduler.schedule(
+                base(context, KICK_ID)
+                    .setMinimumLatency(0)
+                    .setBackoffCriteria(15 * 60 * 1000L, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
+                    .build()
+            )
+        } catch (_: Exception) {
+        }
     }
 }
