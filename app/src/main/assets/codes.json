@@ -1985,5 +1985,103 @@
     "description": "Mixed-media travel scrapbook: white-outlined cutout of you mid-stride among receipts, stamps, tickets and taped photos.",
     "prompt": "Edit this photo: turn it into a mixed-media travel scrapbook collage on off-white dot-grid paper — a full-body white-outlined cutout of the person caught mid-stride in the centre, surrounded by a crumpled café receipt, a red ink passport stamp, a taped photo of a city street at night, a torn map corner, a paper price tag and a blue message bubble reading 'Where are we going next?', soft drop shadows on the cutouts, crisp editorial collage, vertical 3:4. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
     "addedIn": "2.7.0"
+  },
+  {
+    "code": "/bwnameportrait",
+    "category": "Viral",
+    "description": "Black-and-white editorial portrait on pure black, you on the right, your name in spaced white serif letters on the left.",
+    "prompt": "Edit this photo: turn it into an ultra-realistic black-and-white editorial fashion portrait — the person positioned on the right side of the frame, upper body slightly turned, face looking directly at the camera with a confident calm expression, elegant dark outfit, seamless pure black background, soft dramatic studio lighting with deep blacks and silver highlights, and on the left side generous negative space with the person's name written in elegant widely spaced white serif capital letters with a thin horizontal line underneath (ask for the name if it is not given), timeless magazine quality, photorealistic, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/bwfairylights",
+    "category": "Viral",
+    "description": "Black-and-white portrait where only the warm Christmas fairy lights around you stay in colour.",
+    "prompt": "Edit this photo: turn it into a black-and-white cinematic portrait where everything is monochrome — skin, clothes, hair and background — except a string of warm golden Christmas fairy lights wrapped loosely around the person's shoulders and across the foreground, glowing in full amber colour with soft bokeh against the black-and-white scene, high contrast, editorial mood, shot on 35mm film with fine grain, photorealistic, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/doubleexposurestudio",
+    "category": "Viral",
+    "description": "You laughing in colour with bright orange hair on a white studio floor, your giant grey side profile behind you.",
+    "prompt": "Edit this photo: create a double-exposure studio portrait in two layers — in the foreground the person in full colour sitting laughing on a seamless white studio floor, wearing an oversized plain white button-up shirt, their own hairstyle kept exactly but dyed bright vivid orange; behind them an enormous black-and-white side profile of the same person filling the upper frame, soft grey and calm, fading into the white backdrop like a second film exposure, soft diffused editorial lighting, photorealistic, vertical 9:16, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/studiobacklight",
+    "category": "Lighting",
+    "description": "Blown-out white background, you as a dark silhouette with a thin glowing rim tracing your profile.",
+    "prompt": "Edit this photo: turn it into a high-key studio backlight portrait — replace the background with pure blown-out white and put a strong soft light directly behind the person so their face and body become a dark, almost black silhouette, with a thin bright rim of light tracing the edge of their hair, cheek, nose and shoulders and a few loose hair strands glowing at the edge, same pose and clothing, photorealistic, subtle grain, vertical 9:16, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/peppermintswirl",
+    "category": "Viral",
+    "description": "Peppermint swirl lollipop over one eye, red pom-pom beanie, cream Fair Isle sweater, lit tree behind.",
+    "prompt": "Edit this photo: turn it into a photorealistic Christmas portrait beside a warmly lit Christmas tree with golden bokeh lights — the person holds one large red-and-white peppermint swirl lollipop on a white stick directly over one eye, looking at the camera with the other eye and a gentle smile, wearing a red knitted beanie with two pom-poms and a cream Fair Isle sweater with a red snowflake pattern, cosy warm evening light, natural skin texture, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/baubleme",
+    "category": "Viral",
+    "description": "Tiny you standing inside a clear glass Christmas bauble hanging from a pine branch.",
+    "prompt": "Edit this photo: turn the person into a tiny miniature version of themselves standing inside a clear glass Christmas bauble hanging from a pine branch — gold cap and red ribbon on the bauble, a miniature decorated Christmas tree and tiny warm lamp inside the glass beside them, soft fairy-light bokeh behind, gentle reflections on the glass surface, macro photography, photorealistic, vertical 4:5, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/garlandpolaroids",
+    "category": "Formats",
+    "description": "Five Polaroid snapshots of you clipped with wooden pegs along a glowing fairy-light garland.",
+    "prompt": "Edit this photo: create a collage of five instant Polaroid snapshots of the same person hanging from a warm fairy-light garland with small wooden clothespins against a dark cosy wall — each snapshot a different candid moment and expression in festive knitwear, white Polaroid borders, warm golden glow from the bulbs, shallow depth of field, photorealistic, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/northernlights",
+    "category": "Atmosphere & Weather",
+    "description": "White fur coat under green and violet northern lights over a snowy night landscape.",
+    "prompt": "Edit this photo: place the person outdoors on a snowy night under vivid green and violet northern lights ribbons across a starry sky — wearing a white fur coat and furry hat, breath misting in the cold air, snow-covered pine trees and a frozen lake reflecting the aurora behind them, cinematic night photography, photorealistic, vertical 9:16, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/charactersheet",
+    "category": "Formats",
+    "description": "Three-view character sheet of you: front, side and back on one clean studio page.",
+    "prompt": "Edit this photo: create a clean three-view character reference sheet showing the same person full-body from the front, from the side and from the back in a row, same outfit, hairstyle and proportions in all three views, neutral standing pose, plain light-grey studio background, even soft lighting, crisp character-design presentation, photorealistic, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/sixpanelstory",
+    "category": "Formats",
+    "description": "Six-panel comic strip telling a little scene-by-scene story with you as the hero.",
+    "prompt": "Edit this photo: turn it into a six-panel comic strip in two rows of three panels telling a short scene-by-scene story with the person as the hero — arriving somewhere new, meeting a small cartoon companion, a funny problem, a clever fix, a celebration and a calm final panel — bold ink outlines, flat colours with halftone shading, consistent face, hairstyle and outfit in every panel, no speech-bubble text, vertical 4:5. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/cartoonbuddy",
+    "category": "Viral",
+    "description": "Real you, with a tiny cartoon version of you sitting on your shoulder copying your pose.",
+    "prompt": "Edit this photo: keep the person fully photorealistic and add a tiny cartoon version of the same person sitting on their shoulder — same hairstyle, outfit colours and expression in a cute flat 2D cartoon style, copying their pose, real-world light and soft shadow where the cartoon figure sits, playful contrast between photo and drawing, photorealistic base, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/feltmini",
+    "category": "Art Styles",
+    "description": "Handmade felt mini-you: stitched seams, button eyes, soft wool texture, cosy craft photo.",
+    "prompt": "Edit this photo: recreate the person as a handmade felt craft figure — soft wool felt with visible stitched seams, simple embroidered features, same hairstyle shape and outfit colours in felt, standing on a wooden table beside sewing thread, scissors and felt offcuts, warm window light, macro craft photography, vertical 4:5, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/fieldguideyou",
+    "category": "Art Styles",
+    "description": "Vintage field-guide plate of you in ink and watercolour, thin lines labelling every detail.",
+    "prompt": "Edit this photo: redraw the person as a vintage field-guide plate in ink and watercolour on cream paper — full figure centred, thin leader lines pointing to small handwritten-style labels for hairstyle, outfit pieces, shoes and accessories, gentle aged-paper texture, natural-history illustration style, vertical 4:5. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.12.0"
+  },
+  {
+    "code": "/cutpapertravel",
+    "category": "Formats",
+    "description": "Layered cut-paper travel poster of you in front of stacked paper mountains and a city skyline.",
+    "prompt": "Edit this photo: turn it into a handmade layered cut-paper travel poster — the person as a flat cut-paper figure in front of stacked matte cardstock layers of mountains, a city skyline and a big paper sun, crisp shadows along every cut edge, bold limited colour palette, raking studio light on the paper layers, framed poster look, vertical 4:5, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.12.0"
   }
 ]
