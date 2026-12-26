@@ -2083,5 +2083,103 @@
     "description": "Layered cut-paper travel poster of you in front of stacked paper mountains and a city skyline.",
     "prompt": "Edit this photo: turn it into a handmade layered cut-paper travel poster — the person as a flat cut-paper figure in front of stacked matte cardstock layers of mountains, a city skyline and a big paper sun, crisp shadows along every cut edge, bold limited colour palette, raking studio light on the paper layers, framed poster look, vertical 4:5, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
     "addedIn": "2.12.0"
+  },
+  {
+    "code": "/newyear2027poster",
+    "category": "Viral",
+    "description": "New Year 2027 double-exposure poster: giant faded you in the sky, small you sitting on huge 3D 2027 numbers popping confetti.",
+    "prompt": "Edit this photo: turn it into a vertical New Year 2027 double-exposure poster — a large faded close-up portrait of the person blended into a bright blue sky with palm trees and soft bokeh lights, while a smaller full-body version of the same person sits on giant glossy white 3D numbers reading 2027 on golden sand, colourful open shirt over a white T-shirt, cream trousers and white sneakers, popping a confetti cannon so gold confetti bursts into the air, bold golden greeting lettering across the top, photorealistic, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/handshake2027",
+    "category": "Viral",
+    "description": "2026 vs 2027 handshake: your stormy 2026 self shakes hands with your golden 2027 self across a split frame.",
+    "prompt": "Edit this photo: create a split-frame scene where two versions of the same person shake hands in the middle — on the left the 2026 version in rumpled clothes under cold stormy light with dark clouds, wet street and silver 2026 numerals above, on the right the 2027 version rested and smiling in a fresh outfit under warm golden sunrise light with gold 2027 numerals above, both full body, same height, two right hands meeting with five natural fingers each, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/samemesofa",
+    "category": "Viral",
+    "description": "New Year Same Me sofa meme: you under a blanket on a yellow sofa split by a dashed 2026 | 2027 line, still scrolling.",
+    "prompt": "Edit this photo: place the person lying on a mustard-yellow sofa in a cosy living room, tucked under a grey duvet and scrolling a phone with a flat unbothered expression, a vertical dashed line painted down the middle of the sofa with red 2026 lettering on the left cushion and red 2027 lettering on the right cushion, the person sprawled across the line in exactly the same lazy pose on the 2027 side, warm indoor light, candid photo look, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/grumpygreen",
+    "category": "Viral",
+    "description": "Grumpy green Christmas guest photobomb: a tall green furry character in a Santa suit scowls over your shoulder.",
+    "prompt": "Edit this photo: turn it into a cosy Christmas selfie at home — the person smiling at the camera while a tall grumpy green furry Christmas character in a red Santa suit and Santa hat stands over their shoulder with arms crossed, eyebrows lowered, annoyed at the camera, a decorated Christmas tree with warm string lights glowing behind them, photorealistic smartphone photo, vertical 4:5, no text. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/nyegala",
+    "category": "Viral",
+    "description": "New Year's Eve gala portrait: sequins or sharp suit, champagne toast, gold confetti and 2027 balloons.",
+    "prompt": "Edit this photo: turn it into a glamorous New Year's Eve gala portrait — the person in an elegant sequinned party outfit or sharp black suit raising a champagne glass in a joyful toast, gold confetti falling through warm chandelier light, shiny gold balloons reading 2027 softly blurred behind them, fireworks over a night city skyline through a large window, flash-lit party photography with warm golden bokeh, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/wrapped2026",
+    "category": "Formats",
+    "description": "My 2026 Wrapped: 1980s VHS yearbook poster summing up your year in four chrome-lettered cards.",
+    "prompt": "Edit this photo: turn it into a tall 1980s school yearbook poster titled MY 2026 WRAPPED in chrome lettering — the person's portrait in a navy, pink and teal VHS yearbook layout with four fun summary cards reading Most Likely To, Biggest Rabbit Hole, Phrase I Overused and Theme Song Mood, each card filled with a short playful line, retro halftone print texture, vertical 4:5. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/balloonname",
+    "category": "Formats",
+    "description": "Balloon-letter name portrait: your name in giant silver mylar balloons floating out of cotton clouds above you.",
+    "prompt": "Edit this photo: keep the person in the lower half of the frame looking up and reaching toward giant metallic silver mylar balloon letters floating above them spelling the person's name (ask for the name if it is not given), the balloons climbing out of handmade cotton-batting clouds against a bright blue paper backdrop, chunky glitter and foil fringe around the edges, low-angle studio photograph, every letter correct and readable, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/footballcard",
+    "category": "Formats",
+    "description": "Vintage football card: you in a striped jersey with a made-up crest, retro lettering and a worn stats box.",
+    "prompt": "Edit this photo: redesign it as a vintage football trading card — the person in a red and white striped jersey with a made-up crest on the chest, arms crossed in a stadium tunnel, the club name in retro lettering across the top (ask for the club name if it is not given, otherwise invent a hometown club), a worn cardboard border with slightly scuffed corners and a small printed stats box at the bottom, aged print colours, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/ps2character",
+    "category": "Art Styles",
+    "description": "PS2 character select screen: low-poly you on a rotating podium with chunky retro game UI.",
+    "prompt": "Edit this photo: turn the person into a low-poly early-2000s console game character standing on a rotating podium in a character select screen — chunky polygonal model with slightly blurry painted textures, stiff heroic idle pose, dark blue menu background with a big character name plate, stat bars for power, speed and style, and a PRESS START prompt at the bottom, authentic retro game screenshot look, vertical 4:5. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/crossstitchme",
+    "category": "Art Styles",
+    "description": "Cross-stitch hoop portrait: your face stitched in tiny X-shaped thread on cream cloth in a wooden hoop.",
+    "prompt": "Edit this photo: turn the head-and-shoulders portrait into handmade cross-stitch artwork inside a round wooden embroidery hoop — every detail made of tiny visible X-shaped thread stitches on cream aida cloth, a border of small stitched flowers and leaves around the person, the hoop resting on a wooden table with spools of coloured thread beside it, soft window light, vertical 4:5, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/origamime",
+    "category": "Art Styles",
+    "description": "Origami portrait: you folded from a single sheet of paper, crisp creases and faceted planes.",
+    "prompt": "Edit this photo: rebuild the person as an origami figure folded from a single sheet of matte coloured paper — crisp creases, sharp faceted planes forming the face, hair and outfit, visible fold lines and slight paper texture, standing on a plain studio surface with one soft shadow, minimal background, studio product photography, vertical 4:5. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/mugworld",
+    "category": "Art Styles",
+    "description": "Miniature world in a mug: tiny you running a glowing bakery built inside a coffee mug.",
+    "prompt": "Edit this photo: shrink the person into a miniature baker inside a small ceramic coffee mug on a wooden desk — a tiny working bakery built into the mug with a glass display case of croissants the size of rice grains, a glowing miniature oven and shelves of tiny bread, the person in a baker's apron waving from behind the counter, macro photography with shallow depth of field and warm morning window light, vertical 4:5. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/indigocopper",
+    "category": "Dramatic & Cinematic",
+    "description": "Indigo-and-copper grade: deep indigo shadows, warm copper highlights, same photo untouched otherwise.",
+    "prompt": "Edit this photo: keep the person, their pose, the framing and the background exactly the same and change only the colour grade — push all the shadows to deep indigo blue and all the highlights to warm copper, like a moody two-tone film still, rich contrast with skin tones glowing warm against the cool shadows, fine film grain. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
+  },
+  {
+    "code": "/nightrush",
+    "category": "Motion",
+    "description": "Night rush: slow-shutter paparazzi flash freezes you sharp while city traffic streaks behind you.",
+    "prompt": "Edit this photo: transform it into a slow-shutter paparazzi flash night street photo on 35mm film — the person frozen sharp by a harsh direct cool-white on-camera flash with tight drop shadows, while moving traffic, pedestrians and glowing city neon behind them streak into sweeping horizontal motion blur and dreamy bokeh, candid night energy, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.13.0"
   }
 ]
