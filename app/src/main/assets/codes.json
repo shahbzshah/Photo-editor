@@ -2181,5 +2181,96 @@
     "description": "Night rush: slow-shutter paparazzi flash freezes you sharp while city traffic streaks behind you.",
     "prompt": "Edit this photo: transform it into a slow-shutter paparazzi flash night street photo on 35mm film — the person frozen sharp by a harsh direct cool-white on-camera flash with tight drop shadows, while moving traffic, pedestrians and glowing city neon behind them streak into sweeping horizontal motion blur and dreamy bokeh, candid night energy, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
     "addedIn": "2.13.0"
+  },
+  {
+    "code": "/tteokgukface",
+    "category": "Viral",
+    "description": "Tteokguk face: your face on a white rice-cake slice lifted on a gold spoon over steaming New Year soup.",
+    "prompt": "Edit this photo: put the person's face onto one thin oval slice of white Korean rice cake lifted on a gold spoon above a steaming bowl of tteokguk soup — eyes, nose and mouth rising softly from the milky-white glossy surface of the rice cake, clear broth below with seaweed flakes, yellow egg strips, green onion and beef, close-up food photography, square 1:1, no text. Keep the person's distinguishing features recognizable in the new form — do not redesign, beautify, or smooth the face.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/calendarbreak",
+    "category": "Viral",
+    "description": "Calendar break: bursting through a giant December 31 calendar page into a blue-sky 2027.",
+    "prompt": "Edit this photo: hyper-realistic 3D perspective illusion of the person physically breaking through a gigantic calendar page reading DECEMBER 2026 with a massive red 31, stepping toward the camera with one white sneaker oversized in the foreground and one hand gripping the torn paper, burgundy varsity jacket and white t-shirt, behind the tear a bright blue sky with enormous bold white 2027 typography, realistic paper fibres and floating torn fragments, dynamic low angle, vertical 9:16. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/sparklerwriting",
+    "category": "Viral",
+    "description": "Sparkler writing: 2027 written in golden sparkler light in the dark sky above a rooftop portrait.",
+    "prompt": "Edit this photo: vertical 4:5 rooftop night portrait, the person in a smart black shirt holding one lit sparkler up beside their head, warm golden sparkler light glowing on their face, fairy string lights on the railing and a blurred city skyline with soft distant fireworks behind, and in the clean dark sky above them the year 2027 written in glowing golden sparkler light trails like long-exposure light writing, photorealistic. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/chromename",
+    "category": "Formats",
+    "description": "Chrome name: leaning on giant polished-chrome 3D letters spelling your name on a blue-hour rooftop.",
+    "prompt": "Edit this photo: full-body editorial fashion portrait on a concrete city rooftop at blue hour, the person leaning casually against massive six-foot-tall polished chrome 3D letters spelling [YOUR NAME] resting on the rooftop floor, structured black bomber jacket, relaxed trousers and chunky sneakers, city skyline lights glowing softly behind, 35mm lens, crisp metallic reflections, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/sneakerboxmini",
+    "category": "Viral",
+    "description": "Sneaker-box mini: tiny you sitting on a giant open sneaker box, leaning on a massive shoelace.",
+    "prompt": "Edit this photo: miniature world portrait where a tiny version of the person sits casually on the edge of a giant open high-top sneaker box on a polished bedroom floor, leaning against a massive shoelace, oversized streetwear hoodie, cargo pants and mini sneakers, soft natural window light casting realistic shadows inside the cardboard box, macro perspective with crisp cardboard and suede textures, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/keyboardmini",
+    "category": "Viral",
+    "description": "Keyboard mini: tiny you cross-legged on a glowing RGB keyboard spacebar, typing on a mini laptop.",
+    "prompt": "Edit this photo: miniature fantasy-realism photo of a tiny version of the person sitting cross-legged on the spacebar of an oversized glowing RGB mechanical keyboard on a dark desk setup, typing on a giant mini-laptop while warm neon monitor light reflects off their face and casual hoodie, creamy bokeh desk accessories behind, photorealistic lighting, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/terrariumcamp",
+    "category": "Art Styles",
+    "description": "Terrarium camp: tiny you by a glowing campfire inside a giant glass terrarium of moss and ferns.",
+    "prompt": "Edit this photo: whimsical miniature diorama inside a giant glass apothecary terrarium on a wooden table — a tiny version of the person sits beside a miniature glowing campfire surrounded by lush moss, tiny ferns and smooth pebbles, warm golden firelight on their face against a softly blurred cosy room, glass refraction details, macro photography, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/giantpolaroid",
+    "category": "Viral",
+    "description": "Giant Polaroid: leaning on a seven-foot vintage instant camera as a blank print slides out.",
+    "prompt": "Edit this photo: surreal outdoor lifestyle photograph on a sunlit city plaza, the person leaning casually against a massive seven-foot-tall vintage white-and-rainbow-striped instant camera resting on cobblestones with a giant blank photo print emerging from its slot, retro denim jacket, white tee and sunglasses pushed up on their head, bright daylight, realistic contact shadows, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/giantvinyl",
+    "category": "Viral",
+    "description": "Giant vinyl: sitting cross-legged on a huge glossy record floating over a sunlit skatepark.",
+    "prompt": "Edit this photo: surreal music portrait where the person sits cross-legged on a giant glossy black twelve-foot vinyl record with a red centre label, floating two feet above a sunlit concrete skatepark, vintage band tee, baggy jeans and headphones around their neck, micro-grooves visible on the vinyl, natural afternoon sunlight and authentic shadows, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/bookstepout",
+    "category": "Genres & Worlds",
+    "description": "Book step-out: stepping out of a giant open hardcover book onto an autumn park path.",
+    "prompt": "Edit this photo: surreal outdoor photograph in an autumn park covered in fallen golden leaves — a massive eight-foot hardcover book stands open on the grass and the person steps out from its illustrated pages onto the park path, warm wool coat and scarf, soft golden sunlight through the trees, rich paper and fabric textures, photorealistic storytelling shot, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/infinitymirrors",
+    "category": "Cinematic Composition",
+    "description": "Infinity mirrors: standing between two facing vintage mirrors, reflections tunnelling into distance.",
+    "prompt": "Edit this photo: moody editorial portrait of the person standing between two facing vintage brass-framed mirrors creating an endless tunnel of reflections stretching into the distance, tailored dark coat, looking slightly toward the camera, warm tungsten wall sconces illuminating the glass edges, cinematic film aesthetic, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/tornpaperreveal",
+    "category": "Formats",
+    "description": "Torn-paper reveal: monochrome studio close-up torn diagonally to a golden-hour city inside.",
+    "prompt": "Edit this photo: creative editorial portrait with a crisp monochrome studio close-up of the person's face blended with a diagonal torn-paper reveal across the chest showing a vibrant golden-hour cityscape silhouette inside the tear, clean off-white studio background, realistic paper-fibre edges, sharp studio lighting, high-contrast magazine design, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
+  },
+  {
+    "code": "/neonwings",
+    "category": "Dramatic & Cinematic",
+    "description": "Neon wings: glowing electric-blue angel wings spread behind you on a dark misty street.",
+    "prompt": "Edit this photo: hyper-realistic full-body portrait of the person standing in a dark misty street at night in all-black streetwear, large glowing electric-blue neon angel wings shining brightly behind their back, dramatic blue reflections on the wet ground, cyberpunk atmosphere, ultra-sharp detail, vertical 4:5. Keep the face and look of any person in the photo exactly as in the original — natural skin texture and natural features, no beautifying, no smoothing, no reshaping.",
+    "addedIn": "2.14.0"
   }
 ]
